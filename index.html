@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login – Game of Needs</title>
+  <style>
+    /* Estilos permanecem os mesmos */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f0f2f5;
+      margin: 0;
+    }
+    .login-container {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      text-align: center;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #555;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+    .button-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+        margin-top: 25px;
+    }
+    .btn-evaluation {
+        display: inline-block;
+        padding: 15px 30px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffffff;
+        text-decoration: none;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+    }
+    .btn-general { background-color: #0066ff; }
+    .btn-advanced { background-color: #6f3cc3; }
+  </style>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', () => {
+      const loginForm = document.getElementById('login-form');
+      const evaluationButtons = document.querySelectorAll('.btn-evaluation');
+
+      evaluationButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
+          event.preventDefault();
+
+          if (!loginForm.checkValidity()) {
+            loginForm.reportValidity();
+            return;
+          }
+
+          const user = {
+            name: document.getElementById('name').value,
+            city: document.getElementById('city').value,
+            email: document.getElementById('email').value,
+          };
+          localStorage.setItem('currentUser', JSON.stringify(user));
+          window.location.href = event.currentTarget.href;
+        });
+      });
+    });
+  </script>
+</head>
+<body>
+  <div class="login-container">
+    <h1>Acesse sua Avaliação</h1>
+    <form id="login-form">
+      <div class="form-group"><label for="name">Nome</label><input type="text" id="name" name="name" required></div>
+      <div class="form-group"><label for="city">Cidade</label><input type="text" id="city" name="city" required></div>
+      <div class="form-group"><label for="email">Email</label><input type="email" id="email" name="email" required></div>
+    </form>
+    <div class="button-container">
+      <a href="game-of-needs/index.html" class="btn-evaluation btn-general">Avaliação Geral 10X</a>
+      <a href="./game-of-needs/needs-area.html" class="btn-evaluation btn-advanced">Avaliação Avançada – As 6 Necessidades Humanas</a>
+    </div>
+  </div>
+  <script src="assets/js/protecao-hotmart.js"></script>
+</body>
+</html>

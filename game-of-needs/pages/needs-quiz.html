@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google" content="notranslate" />
+    <title>Avaliacao Profunda - As 6 Necessidades Humanas</title>
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/components.css" />
+    <style>
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .option-btn {
+            padding: 12px;
+            border: 1px solid #ccc;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+        .option-btn.selected {
+            background-color: #e3f2fd;
+            border-color: #6c5ce7;
+        }
+    </style>
+</head>
+<body>
+    <!-- Área Avaliada -->
+    <div id="quiz-area-label" style="
+      text-align:center;
+      font-size:1.3rem;
+      font-weight:600;
+      margin-top:20px;
+      color:#4b4b4b;">
+    </div>
+
+    <!-- Barra de progresso -->
+    <div style="width:100%; max-width:720px; margin:20px auto 10px auto;">
+      <div style="
+          width:100%;
+          height:12px;
+          background:#e6e6e6;
+          border-radius:6px;
+          overflow:hidden;">
+          <div id="quiz-progress-bar" style="
+              width:0%;
+              height:100%;
+              background:#6c63ff;
+              transition:width 0.4s ease;">
+          </div>
+      </div>
+    </div>
+    <header>
+        <h1>Avaliacao Profunda - As 6 Necessidades Humanas</h1>
+        <p>Responda 10 perguntas personalizadas para analisar como voce esta satisfazendo cada necessidade humana nesta area da vida.</p>
+    </header>
+    <main id="quiz-container" style="max-width: 700px; margin: auto; background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        <p id="question-text" style="font-size: 1.2rem; margin-bottom: 20px; text-align: center;">Carregando pergunta...</p>
+        <div id="options-container" class="options-container"></div>
+        <p id="progress" style="text-align: center; margin: 20px 0; font-style: italic;"></p>
+        <button id="next-btn" class="cta-button" style="width: 100%;" disabled>Proxima</button>
+    </main>
+    <script src="../assets/js/protecao-hotmart.js"></script>
+    <script src="../assets/js/needs-quiz.js"></script>
+</body>
+</html>
